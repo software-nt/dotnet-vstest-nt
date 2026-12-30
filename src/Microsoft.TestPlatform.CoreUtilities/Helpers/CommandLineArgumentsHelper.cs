@@ -28,7 +28,9 @@ public class CommandLineArgumentsHelper
         {
             if (args[i].StartsWith("-", StringComparison.Ordinal))
             {
-                if (i < args.Length - 1 && !args[i + 1].StartsWith("-", StringComparison.Ordinal))
+                // Negative integer values include the remote-parent sentinel (-1).
+                if (i < args.Length - 1 && (!args[i + 1].StartsWith("-", StringComparison.Ordinal)
+                    || int.TryParse(args[i + 1], out _)))
                 {
                     argsDictionary.Add(args[i], args[i + 1]);
                     i++;

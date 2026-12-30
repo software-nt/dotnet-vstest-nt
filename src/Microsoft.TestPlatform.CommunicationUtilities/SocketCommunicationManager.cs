@@ -120,7 +120,7 @@ public class SocketCommunicationManager : ICommunicationManager
 
         _clientConnectedEvent.Reset();
 
-        var client = await _tcpListener.AcceptTcpClientAsync();
+        var client = await SocketAccept.AcceptTcpClientAsync(_tcpListener);
         _socket = client.Client;
         _socket.NoDelay = true;
 

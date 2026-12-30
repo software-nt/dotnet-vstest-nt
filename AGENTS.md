@@ -18,7 +18,7 @@ vstest.console (entry point)
   └── Data Collectors (code coverage, blame, etc.)
 ```
 
-**Key IPC boundary**: vstest.console and testhost communicate via JSON-RPC over stdin/stdout. Wire format changes must be backward-compatible.
+**Key IPC boundary**: vstest.console and testhost exchange length-prefixed JSON messages over TCP sockets; see `SocketServer.cs`, `TcpClientExtensions.cs`, and `LengthPrefixCommunicationChannel.cs` in CommunicationUtilities. Wire format changes must be backward-compatible.
 
 ### Key Directories
 

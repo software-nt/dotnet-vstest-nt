@@ -13,6 +13,21 @@ namespace Microsoft.TestPlatform.CoreUtilities.UnitTests.Helpers;
 public class CommandLineArgumentsHelperTests
 {
     [TestMethod]
+    [DataRow("-1", -1)]
+    [DataRow("-756753", -756753)]
+    [DataRow("-2147483648", int.MinValue)]
+    public void GetArgumentsDictionaryShouldPreserveNegativeIntegerValues(string text, int expected)
+    {
+        var argsDictionary = CommandLineArgumentsHelper.GetArgumentsDictionary(["--parentprocessid", text, "--port", "12312"]);
+
+        Assert.HasCount(2, argsDictionary);
+        Assert.AreEqual(text, argsDictionary["--parentprocessid"]);
+        Assert.AreEqual("12312", argsDictionary["--port"]);
+        Assert.IsTrue(CommandLineArgumentsHelper.TryGetIntArgFromDict(argsDictionary, "--parentprocessid", out int actual));
+        Assert.AreEqual(expected, actual);
+    }
+
+    [TestMethod]
     public void GetArgumentsDictionaryShouldReturnDictionary()
     {
         var args = new List<string>() { "--port", "12312", "--parentprocessid", "2312", "--testsourcepath", @"C:\temp\1.dll" };

@@ -46,7 +46,7 @@ public class SocketServer : ICommunicationEndPoint
     /// </summary>
     /// <param name="channelFactory">Factory to create communication channel.</param>
     protected SocketServer(Func<Stream, ICommunicationChannel> channelFactory)
-        : this(channelFactory, tcpListener => tcpListener.AcceptTcpClientAsync())
+        : this(channelFactory, tcpListener => SocketAccept.AcceptTcpClientAsync(tcpListener))
     {
     }
 

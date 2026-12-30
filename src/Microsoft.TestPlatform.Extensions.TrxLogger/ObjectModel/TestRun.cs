@@ -67,7 +67,15 @@ internal sealed class TestRun
         // We are catching PlatformNotSupportedException for non windows machine.
         try
         {
-            _runUser = WindowsIdentity.GetCurrent().Name;
+            if (Environment.OSVersion.Platform == PlatformID.Win32Windows)
+            {
+                // This is descriptive report metadata; Win9x has no NT access token.
+                _runUser = Environment.UserName;
+            }
+            else
+            {
+                _runUser = WindowsIdentity.GetCurrent().Name;
+            }
         }
         catch (PlatformNotSupportedException)
         {
